@@ -1,0 +1,110 @@
+@use "variables" as vars;
+@use "mixins" as mix;
+
+// საბაზისო შაბლონი ტეგებისთვის/ღილაკებისთვის
+%tag-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 24px;
+  border: none;
+  border-radius: vars.$radius-pill;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: vars.$color-white;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 40px 16px;
+  font-family: vars.$font-main;
+  background-color: vars.$bg-page;
+  color: vars.$text-primary;
+}
+
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+
+  &__title {
+    margin: 0 0 28px;
+    text-align: center;
+    font-size: vars.$font-size-h1;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+}
+
+.section {
+  background-color: vars.$bg-surface;
+  border-radius: vars.$radius-card;
+  padding: 28px 32px;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.04);
+
+  & + & {
+    margin-top: 24px;
+  }
+
+  &__title {
+    margin: 0 0 8px;
+    font-size: vars.$font-size-h2;
+    font-weight: 700;
+  }
+
+  &__desc {
+    margin: 0 0 20px;
+    font-size: vars.$font-size-body;
+    color: vars.$text-secondary;
+    line-height: 1.5;
+  }
+
+  &__actions,
+  &__cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+}
+
+.tag-btn {
+  @extend %tag-base;
+
+  &--active {
+    background-color: vars.$color-blue;
+
+    &:hover {
+      background-color: vars.$color-blue-hover;
+    }
+  }
+
+  &--inactive {
+    background-color: vars.$color-slate;
+
+    &:hover {
+      background-color: vars.$color-slate-hover;
+    }
+  }
+}
+
+.color-card {
+  &--blue {
+    @include mix.color-card(vars.$color-blue, solid);
+  }
+
+  &--green {
+    @include mix.color-card(vars.$color-green, outline);
+  }
+}
